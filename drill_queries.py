@@ -2,10 +2,6 @@ import sqlite3
 
 
 def top_departments(db_path):
-    """
-    Returns top 3 departments by total salary.
-    Output: [(dept_name, total_salary), ...]
-    """
     conn = sqlite3.connect(db_path)
     cursor = conn.cursor()
 
@@ -20,16 +16,11 @@ def top_departments(db_path):
 
     cursor.execute(query)
     results = cursor.fetchall()
-
     conn.close()
     return results
 
 
 def employees_with_projects(db_path):
-    """
-    Returns all employees with their assigned projects.
-    Output: [(employee_name, project_name), ...]
-    """
     conn = sqlite3.connect(db_path)
     cursor = conn.cursor()
 
@@ -42,16 +33,11 @@ def employees_with_projects(db_path):
 
     cursor.execute(query)
     results = cursor.fetchall()
-
     conn.close()
     return results
 
 
 def salary_rank_by_department(db_path):
-    """
-    Returns employees ranked by salary within each department.
-    Output: [(employee_name, dept_name, salary, rank), ...]
-    """
     conn = sqlite3.connect(db_path)
     cursor = conn.cursor()
 
@@ -66,11 +52,10 @@ def salary_rank_by_department(db_path):
         ) AS salary_rank
     FROM employees e
     JOIN departments d ON e.dept_id = d.dept_id
-    ORDER BY d.name ASC, salary_rank ASC
+    ORDER BY d.name, salary_rank
     """
 
     cursor.execute(query)
     results = cursor.fetchall()
-
     conn.close()
     return results
